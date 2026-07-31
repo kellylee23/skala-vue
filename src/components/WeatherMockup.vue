@@ -1,10 +1,13 @@
 <script setup>
 import { ref } from 'vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faFire } from '@fortawesome/free-solid-svg-icons'
+import { faSnowflake } from '@fortawesome/free-solid-svg-icons'
 
 const searchValue = ref('')
-const selectedCity = ref('카드를 클릭하거나 검색해 보세요.')
+const selectedCity = ref('')
 
-// 객체를 가지고 있는 변수
+// 객체를 가지고 있는 변
 const weatherList = ref([
   { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
   { id: 'city_02', name: '수원', temp: 24, status: '비' },
@@ -37,7 +40,7 @@ const showWeatherDetails = (cityName, status, temp) => {
         검색 중인 도시: <strong>{{ searchValue }}</strong>
       </p>
 
-      <div>
+      <div class="weather-div">
         <h4>지역별 날씨 현황</h4>
         <div class="weather-cards">
           <div
@@ -53,10 +56,10 @@ const showWeatherDetails = (cityName, status, temp) => {
               v-if="weather.temp >= 25"
               style="color: white; background-color: red; font-weight: bold"
             >
-              더움(25도 이상)
+              <FontAwesomeIcon :icon="faFire" />더움(25도 이상)
             </div>
             <div v-else style="color: white; background-color: blue; font-weight: bold">
-              선선함(25도 미만)
+              <FontAwesomeIcon :icon="faSnowflake" />선선함(25도 미만)
             </div>
             <button @click.stop="showWeatherDetails(weather.name, weather.status, weather.temp)">
               상세보기
@@ -64,7 +67,10 @@ const showWeatherDetails = (cityName, status, temp) => {
           </div>
         </div>
       </div>
-      <div class="status-bar">{{ selectedCity }}</div>
+      <div class="status-bar">
+        <span v-if="selectedCity">{{ selectedCity }} 선택</span>
+        <span v-else>카드를 클릭하거나 검색해 보세요.</span>
+      </div>
     </div>
   </div>
 </template>
