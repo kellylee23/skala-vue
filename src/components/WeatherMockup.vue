@@ -28,19 +28,21 @@ const showWeatherDetails = (cityName, status, temp) => {
     <h2>과제 1: 날씨(Mockup)</h2>
     <hr />
     <div>
-      <h4>도시 검색</h4>
+      <section class="box-div">
+        <h4>도시 검색</h4>
 
-      <input
-        type="text"
-        :value="searchValue"
-        @input="(e) => (searchValue = e.target.value)"
-        placeholder="검색할 도시 이름 입력"
-      />
-      <p>
-        검색 중인 도시: <strong>{{ searchValue }}</strong>
-      </p>
+        <input
+          type="text"
+          :value="searchValue"
+          @input="(e) => (searchValue = e.target.value)"
+          placeholder="검색할 도시 이름 입력"
+        />
+        <p>
+          검색 중인 도시: <strong>{{ searchValue }}</strong>
+        </p>
+      </section>
 
-      <div class="weather-div">
+      <section class="box-div">
         <h4>지역별 날씨 현황</h4>
         <div class="weather-cards">
           <div
@@ -66,7 +68,7 @@ const showWeatherDetails = (cityName, status, temp) => {
             </button>
           </div>
         </div>
-      </div>
+      </section>
       <div class="status-bar">
         <span v-if="selectedCity">{{ selectedCity }} 선택</span>
         <span v-else>카드를 클릭하거나 검색해 보세요.</span>
@@ -75,7 +77,6 @@ const showWeatherDetails = (cityName, status, temp) => {
   </div>
 </template>
 
-<style>
-/* ⚠️ 외부 스타일 파일(예: 버튼 디자인 뭉치)을 이 방 안으로 쏙 가리켜 가져옵니다 */
+<style scoped>
 @import '@/assets/exercise.css';
 </style>
