@@ -19,18 +19,8 @@ const errorMessage = ref('')
 const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
 
-const CITY_LIST = [
-  { id: 'city_01', name: '서울', query: 'Seoul,KR' },
-  { id: 'city_02', name: '부산', query: 'Busan,KR' },
-  { id: 'city_03', name: '대구', query: 'Daegu,KR' },
-  { id: 'city_04', name: '인천', query: 'Incheon,KR' },
-  { id: 'city_05', name: '광주', query: 'Gwangju,KR' },
-  { id: 'city_06', name: '대전', query: 'Daejeon,KR' },
-  { id: 'city_07', name: '울산', query: 'Ulsan,KR' },
-  { id: 'city_08', name: '수원', query: 'Suwon,KR' },
-  { id: 'city_09', name: '익산', query: 'Iksan,KR' },
-  { id: 'city_10', name: '제주', query: 'Jeju,KR' },
-]
+import { CITY_LIST } from '@/constants/cities'
+
 const STATUS_MAP = {
   Clear: '맑음',
   Clouds: '구름',
@@ -198,11 +188,16 @@ onMounted(() => {
 
 h2 {
   margin: 0 0 7px;
-  font-size: clamp(2rem,5vw,3.25rem);
+  font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 900;
   letter-spacing: -0.065em;
   line-height: 1.1;
-  background: linear-gradient(105deg,var(--text-main,#10213d),var(--brand,#2563eb) 62%,#0ea5e9);
+  background: linear-gradient(
+    105deg,
+    var(--text-main, #10213d),
+    var(--brand, #2563eb) 62%,
+    #0ea5e9
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -231,7 +226,7 @@ h4 {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--brand-deep, #1746b3);
-  background-color: rgba(37,99,235,.11);
+  background-color: rgba(37, 99, 235, 0.11);
   padding: 5px 11px;
   border-radius: 999px;
 }
@@ -291,7 +286,7 @@ h4 {
   background-color: var(--card-bg, #ffffff);
   border: 1px solid var(--border, #dde6ef);
   color: var(--text-sub, #6b7c8f);
-  box-shadow: 0 10px 26px rgba(30,64,175,.08);
+  box-shadow: 0 10px 26px rgba(30, 64, 175, 0.08);
   backdrop-filter: blur(14px);
 }
 
@@ -309,8 +304,19 @@ h4 {
   background-color: #3574d4;
   margin-right: 8px;
   vertical-align: middle;
-  box-shadow: 0 0 0 5px rgba(37,99,235,.12);
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.12);
 }
-.app-container > div { display: flex; flex-direction: column; gap: 22px; }
-@media (max-width: 640px) { .page-header { padding-inline: 8px; } .weather-cards { grid-template-columns: 1fr; } }
+.app-container > div {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+@media (max-width: 640px) {
+  .page-header {
+    padding-inline: 8px;
+  }
+  .weather-cards {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
