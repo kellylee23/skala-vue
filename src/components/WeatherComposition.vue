@@ -7,25 +7,22 @@ import { faSnowflake } from '@fortawesome/free-solid-svg-icons'
 const searchQuery = ref('')
 const selectedCityInfo = ref('')
 
-// 객체를 가지고 있는 변수
+//mockup data
 const weatherList = ref([
   { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
   { id: 'city_02', name: '수원', temp: 24, status: '비' },
   { id: 'city_03', name: '부산', temp: 26, status: '구름' },
 ])
 
-// 검색어가 도시 이름에 포함된 것만 필터링해서 담아두는 계산된 배열
 const filteredWeatherList = computed(() => {
   if (!searchQuery.value) return weatherList.value
   return weatherList.value.filter((weather) => weather.name.includes(searchQuery.value))
 })
 
-// selectedCityInfo(상태바 문구)가 바뀔 때마다 콘솔에 로그를 찍음
 watch(selectedCityInfo, (newVal, oldVal) => {
-  console.log('상태바 문구 변경:', oldVal, '->', newVal)
+  console.log('지역 선택:', oldVal, '->', newVal)
 })
 
-// searchQuery(검색어)를 타이핑할 때마다 자동으로 감지해서 콘솔에 로그를 찍음
 watchEffect(() => {
   console.log('검색어 변경 감지:', searchQuery.value)
 })
@@ -61,12 +58,10 @@ const showWeatherDetails = (cityName, status, temp) => {
       <section class="box-div">
         <h4>지역별 날씨 현황</h4>
 
-        <!-- 검색어는 있는데 일치하는 도시가 없을 때 -->
         <p v-if="searchQuery && filteredWeatherList.length === 0" class="no-result">
           검색 결과와 일치하는 도시가 없습니다.
         </p>
 
-        <!-- 검색어가 비어있으면 원본 전체, 있으면 필터링된 결과 -->
         <div v-else class="weather-cards">
           <div
             v-for="weather in filteredWeatherList"

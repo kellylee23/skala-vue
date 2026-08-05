@@ -7,7 +7,7 @@ import { faSnowflake } from '@fortawesome/free-solid-svg-icons'
 const searchValue = ref('')
 const selectedCity = ref('')
 
-// 객체를 가지고 있는 변
+// 객체를 가지고 있는 변수
 const weatherList = ref([
   { id: 'city_01', name: '서울', temp: 28, status: '맑음' },
   { id: 'city_02', name: '수원', temp: 24, status: '비' },
